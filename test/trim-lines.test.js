@@ -17,3 +17,9 @@ test("leaves leading and inner spaces unchanged", () => {
 test("returns an empty string unchanged", () => {
   assert.equal(trimLines(""), "");
 });
+
+test("keeps spaces before characters other than a newline", () => {
+  assert.equal(trimLines("a \rb"), "a \rb");
+  assert.equal(trimLines("a\t \r\n b"), "a\t \r\n b");
+  assert.equal(trimLines("a  \u2028b"), "a  \u2028b");
+});
