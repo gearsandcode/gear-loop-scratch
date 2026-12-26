@@ -1,5 +1,5 @@
-// Revision 4
+// Revision 5
 export function clamp(n, min, max) {
   if (min > max) throw new RangeError("min is greater than max");
-  return Math.min(Math.max(n, min), max);
+  return n > max ? max : n;
 }
