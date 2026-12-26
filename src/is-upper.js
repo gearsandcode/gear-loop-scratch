@@ -1,3 +1,3 @@
 export function isUpper(text) {
-  return text === text.toUpperCase();
+  return /\p{L}/u.test(text) && text === text.toUpperCase();
 }
